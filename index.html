@@ -128,6 +128,7 @@ section{padding:78px 0;}
 .source-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.18em;}
 .store-links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin-top:8px;font-size:.875rem;}
 .store-links .source-link{margin-top:0;}
+.store-note{margin-top:6px;color:var(--muted);font-size:.875rem;}
 .case-details > summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.9rem;
   padding:12px 32px;background:var(--paper);border-top:1px solid var(--line-2);}
 .case-details > summary:hover{text-decoration:underline;text-underline-offset:.18em;}
@@ -215,14 +216,26 @@ section{padding:78px 0;}
   display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;}
 .wf .sb{height:22px;background:var(--w-navy);color:#C6D2E4;display:flex;align-items:center;gap:12px;padding:0 11px;font-size:9.5px;font-family:Inter,sans-serif;}
 .wf .sb .g{color:#7ED9A0;}
-/* ---------- animated editor ----------
-   Motion is added only once the figure scrolls into view, via .play on the .wf.
-   Everything degrades to the finished frame when reduced motion is preferred. */
-.wf .typ{display:inline-block;white-space:nowrap;}
+/* The completed frame is the default, with or without JavaScript. */
+.wf .typ{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;}
 .wf .live{display:inline-flex;align-items:center;gap:5px;}
 .wf .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ED9A0;}
+.wf .typing{color:#F0B9A8;opacity:0;}
 .animbadge{position:absolute;right:9px;bottom:30px;z-index:3;background:rgba(15,42,82,.82);color:#DDE3EC;
   font:600 9px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:5px;}
+.editor-replay{margin-top:10px;min-height:44px;background:var(--card);color:var(--navy);border:1px solid var(--line);border-radius:8px;
+  padding:0 12px;font:600 .85rem Inter,sans-serif;cursor:pointer;}
+@media (prefers-reduced-motion:no-preference){
+  .wf.ed.play .typ{animation:jointly-type 1.8s steps(20,end) .45s both;}
+  .wf.ed.play .cur1,.wf.ed.play .cur2{animation:jointly-caret .9s step-end 4;}
+  .wf.ed.play .typing{animation:jointly-status 2.5s ease both;}
+  .wf.ed.play .live::before{animation:jointly-sync .9s ease 2.25s 2;}
+}
+@media (prefers-reduced-motion:reduce){.editor-replay{display:none;}}
+@keyframes jointly-type{from{width:0;}to{width:20ch;}}
+@keyframes jointly-caret{0%,55%,100%{opacity:1;}56%,99%{opacity:.2;}}
+@keyframes jointly-status{0%,100%{opacity:0;}18%,88%{opacity:1;}}
+@keyframes jointly-sync{from{box-shadow:0 0 0 0 #7ED9A08C;}to{box-shadow:0 0 0 5px #7ED9A000;}}
 
 /* ---------- discovery log figure ---------- */
 .wf.log{font:400 11.5px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;}
@@ -437,13 +450,8 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
         </div>
         <h3 id="misrut-title">misrut: in-store ordering for neighborhood stores</h3>
         <p class="oneline">I owned the release of QR-based in-store ordering from development through launch. Merchants processed orders 20% faster after the release.</p>
-        <p>Both apps are available only in India.</p>
-        <ul class="store-links" aria-label="Indian App Store and Google Play listings">
-          <li><a class="source-link" href="https://apps.apple.com/in/app/misrut/id6475289810">misrut on the App Store</a></li>
-          <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.app&amp;gl=IN">misrut on Google Play</a></li>
-          <li><a class="source-link" href="https://apps.apple.com/in/app/misrut-partner/id6479201743">misrut Partner on the App Store</a></li>
-          <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.merchant&amp;gl=IN">misrut Partner on Google Play</a></li>
-        </ul>
+        <a class="source-link" href="https://www.bunderbrains.com/our-products">See both apps on the Bunderbrains website &nearr;</a>
+        <p class="store-note">Downloads are India only. The product page can be viewed without a store account.</p>
       </div>
       <details class="case-details">
         <summary>Read the misrut case study</summary>
@@ -459,6 +467,13 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
           <div class="blk full">
             <h4>What changed after launch</h4>
             <p>Merchants processed orders 20% faster with the QR workflow. In a separate initiative, I ran A/B tests and used Redash to analyze results that contributed to a 15% improvement in 30-day retention across 5,000+ customers.</p>
+            <p class="store-note">These store links are for India. Visitors with a different storefront may see an unavailable message.</p>
+            <ul class="store-links" aria-label="India storefront links">
+              <li><a class="source-link" href="https://apps.apple.com/in/app/misrut/id6475289810?uo=4">misrut on the App Store (India)</a></li>
+              <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.app&amp;gl=IN">misrut on Google Play (India)</a></li>
+              <li><a class="source-link" href="https://apps.apple.com/in/app/misrut-partner/id6479201743?uo=4">misrut Partner on the App Store (India)</a></li>
+              <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.merchant&amp;gl=IN">misrut Partner on Google Play (India)</a></li>
+            </ul>
           </div>
         </div>
       </details>
@@ -606,7 +621,7 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
       <details class="case-details">
         <summary>Read the Jointly Code case study</summary>
       <figure class="fig">
-        <div class="figscroll" tabindex="0" role="region" aria-label="Scrollable collaborative editor illustration"><div class="wf ed" role="img" aria-label="Illustration of the prototype: two collaborators editing the same file with visible cursors and a sync status bar">
+        <div class="figscroll" tabindex="0" role="region" aria-label="Scrollable collaborative editor illustration"><div class="wf ed" id="jointly-editor" role="img" aria-label="Illustration of the prototype: Denise types a line in a shared file while Priya's cursor stays visible. The status bar shows their edits syncing.">
           <span class="animbadge">Prototype illustration</span>
           <div class="tb"><b>Jointly <i>Code</i></b><span class="pill">benefits-service</span>
             <span style="font-family:Inter,sans-serif;">Room <span class="kb">rc-4471</span></span>
@@ -640,13 +655,15 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
                 <div class="ln"><span class="n">20</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="typ"><span class="kwd">return</span> excess * <span class="str">0.40</span></span><span class="cur2"></span></span></div>
               </div>
               <div class="sb"><span class="live">Synced</span>
+                <span class="typing">Denise is typing</span>
                 <span>CRDT · no central lock</span><span style="margin-left:auto;">Committed to Forgejo · 3 min ago</span></div>
             </div>
           </div>
         </div>
         </div>
         <p class="swipe">Swipe to see the full screen &rarr;</p>
-        <figcaption><b>Illustration reconstructed from the working build.</b> Two collaborators can edit the same file without locking it. The status bar shows sync and repository status.</figcaption>
+        <figcaption><b>Illustration reconstructed from the working build.</b> Denise types while Priya stays on another line. Both can edit the same file without locking it.</figcaption>
+        <button class="editor-replay" id="jointly-replay" type="button" aria-controls="jointly-editor" hidden>Replay editor animation</button>
       </figure>
 
       <div class="grid2">
@@ -1057,6 +1074,40 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
   });
   window.addEventListener('hashchange', openLinkedCase);
   openLinkedCase();
+})();
+
+(function(){
+  var editor = document.getElementById('jointly-editor');
+  var replay = document.getElementById('jointly-replay');
+  var motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!editor || !replay) return;
+  var typing = editor.querySelector('.typ');
+  var observer;
+
+  function play() {
+    if (!motionAllowed.matches) return;
+    editor.classList.remove('play');
+    // Apply the completed frame before restarting the typing sequence.
+    void editor.offsetWidth;
+    editor.classList.add('play');
+  }
+
+  replay.hidden = false;
+  replay.addEventListener('click', function() {
+    if (!motionAllowed.matches) return;
+    if (observer) observer.disconnect();
+    typing.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+    editor.parentElement.focus({preventScroll:true});
+    play();
+  });
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(function(entries) {
+      if (!entries.some(function(entry) { return entry.intersectionRatio >= .9; })) return;
+      observer.disconnect();
+      play();
+    }, { threshold: .9 });
+    observer.observe(typing);
+  }
 })();
 </script>
 </body>
