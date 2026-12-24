@@ -3,19 +3,26 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Saaketh Balachendil · Product</title>
-<meta name="description" content="Technical product manager with an engineering foundation. Case studies in secure collaboration, developer tooling, go to market and discovery in the skilled trades."/>
-<meta property="og:title" content="Saaketh Balachendil · Product"/>
-<meta property="og:description" content="Engineer turned product manager. Case studies in secure collaboration, developer tooling, go to market and discovery in the skilled trades."/>
+<title>Saaketh Balachendil | Product and Engineering Portfolio</title>
+<meta name="description" content="Product and engineering portfolio of Saaketh Balachendil. Case studies in shipping merchant tools, interviewing electrical contractors, and prototyping secure collaboration workflows."/>
+<meta property="og:title" content="Saaketh Balachendil | Product and Engineering Portfolio"/>
+<meta property="og:description" content="How I shipped QR ordering for neighborhood stores, changed a hiring prototype after 15+ interviews, and designed secure collaboration workflows."/>
 <meta property="og:type" content="website"/>
+<meta property="og:url" content="https://saaketh-coder.github.io/"/>
+<meta property="og:image" content="https://saaketh-coder.github.io/img/og-thumbnail.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="627"/>
+<meta property="og:image:alt" content="Saaketh Balachendil, product and engineering portfolio"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://saaketh-coder.github.io/img/og-thumbnail.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0F2A52; --navy-2:#16365F; --amber:#E3A008; --amber-dk:#8A5D06;
   --teal:#0B4F53; --teal-br:#127F86;
-  --ink:#1C1E1B; --body:#43463F; --muted:#767970;
+  --ink:#1C1E1B; --body:#43463F; --muted:#5E625A;
   --paper:#FBFAF7; --card:#FFFFFF; --line:#E4E2DC; --line-2:#EFEDE8;
   --grn:#0A6B5E; --red:#A33B2A;
   --ease:cubic-bezier(.23,1,.32,1);
@@ -29,6 +36,10 @@ body{background:var(--paper);color:var(--body);
 h1,h2,h3,h4{color:var(--ink);line-height:1.2;font-weight:600;}
 a{color:inherit;}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px;}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px;}
+.contact :focus-visible{outline-color:#fff;}
+.skip{position:absolute;top:8px;left:8px;z-index:60;padding:8px 12px;background:var(--card);color:var(--ink);transform:translateY(-160%);}
+.skip:focus{transform:none;}
 
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);
@@ -36,15 +47,14 @@ a{color:inherit;}
 .nav .wrap{display:flex;align-items:center;gap:26px;height:62px;}
 .nav .me{font-weight:700;color:var(--ink);font-size:15px;letter-spacing:-.01em;text-decoration:none;}
 .nav .sp{flex:1;}
-.nav a.lnk{font-size:14px;color:var(--muted);text-decoration:none;transition:color .16s ease;}
+.nav a.lnk{font-size:14px;color:var(--muted);white-space:nowrap;text-decoration:none;transition:color .16s ease;}
 .nav a.lnk:hover{color:var(--ink);}
 .nav .cv{font-size:13.5px;font-weight:600;color:#fff;background:var(--navy);
   padding:8px 15px;border-radius:8px;text-decoration:none;transition:transform .16s var(--ease),background .16s ease;}
 .nav .cv:hover{background:var(--teal);} .nav .cv:active{transform:scale(.97);}
-.navtoggle{display:none;}
 
 /* ---------- hero ---------- */
-.hero{padding:96px 0 74px;border-bottom:1px solid var(--line);}
+.hero{padding:68px 0 52px;border-bottom:1px solid var(--line);}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--amber-dk);margin-bottom:20px;}
 .hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,62px);font-weight:600;
   letter-spacing:-.02em;line-height:1.06;margin-bottom:22px;}
@@ -60,12 +70,19 @@ a{color:inherit;}
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);}
 .btn.sec:hover{border-color:var(--ink);background:#fff;}
 
-/* ---------- stat strip ---------- */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.strip .cellwrap{background:var(--paper);padding:24px 28px;}
-.strip .n{font-family:Fraunces,Georgia,serif;font-size:29px;color:var(--navy);font-weight:600;letter-spacing:-.01em;}
-.strip .l{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+/* ---------- selected work ---------- */
+.work-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 32px;padding:0;list-style:none;}
+.work-index a{height:100%;display:block;padding:18px 20px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:11px;text-decoration:none;}
+.work-index a:hover,.work-index a:focus-visible{border-color:var(--teal);}
+.work-index a:hover .work-title,.work-index a:focus-visible .work-title{text-decoration:underline;text-underline-offset:.18em;}
+.work-index a:active{background:#F3F9F9;}
+.work-index span{display:block;}
+.work-index .work-label{color:var(--teal);font-size:.77rem;font-weight:700;letter-spacing:.04em;}
+.work-index .work-title{font-size:1.03rem;font-weight:700;line-height:1.4;margin:3px 0;}
+.work-index .work-proof{color:var(--body);font-size:.875rem;line-height:1.45;}
+#work{padding-top:46px;}
+#work .shead{margin-bottom:20px;}
 
 /* ---------- sections ---------- */
 section{padding:78px 0;}
@@ -106,10 +123,17 @@ section{padding:78px 0;}
 .result .rl{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
 .arts{padding:20px 32px;background:var(--line-2);display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
 .arts .lbl{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
-.art{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 12px;color:var(--body);
-  text-decoration:none;transition:border-color .16s ease,transform .16s var(--ease);}
-.art:hover{border-color:var(--navy);color:var(--ink);}
-.art:active{transform:scale(.97);}
+.art{font-size:13px;color:var(--body);}
+.art:not(:last-child)::after{content:"·";margin-left:9px;color:var(--muted);}
+.source-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.18em;}
+.store-links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin-top:8px;font-size:.875rem;}
+.store-links .source-link{margin-top:0;}
+.case-details > summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.9rem;
+  padding:12px 32px;background:var(--paper);border-top:1px solid var(--line-2);}
+.case-details > summary:hover{text-decoration:underline;text-underline-offset:.18em;}
+.case-details > summary:focus-visible{outline-offset:-4px;}
+.case-details > summary:active{background:#E4F1F2;}
+.case-details > .fig:first-of-type{margin-top:20px;}
 
 /* ---------- shot placeholder ---------- */
 .shot{margin:0 32px 24px;border:1px dashed var(--line);border-radius:11px;background:#FCFCFA;
@@ -175,8 +199,8 @@ section{padding:78px 0;}
 /* editor */
 .wf.ed{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
 .wf .tabs{display:flex;background:#F3F3F1;border-bottom:1px solid var(--w-line);font-size:10.5px;}
-.wf .tabs span{padding:6px 13px;color:var(--w-muted);border-right:1px solid var(--w-line);}
-.wf .tabs span.on{background:#fff;color:#111;font-weight:600;border-top:2px solid var(--w-amber);padding-top:4px;}
+.wf .tabs > span:not(.prs){padding:6px 13px;color:var(--w-muted);border-right:1px solid var(--w-line);}
+.wf .tabs > span.on{background:#fff;color:#111;font-weight:600;border-top:2px solid var(--w-amber);padding-top:4px;}
 .wf .code{padding:9px 0;font-size:11px;line-height:1.75;flex:1;}
 .wf .ln{display:flex;padding:0 12px;}
 .wf .ln .n{width:22px;color:#B9BCB6;flex:0 0 auto;text-align:right;margin-right:13px;user-select:none;}
@@ -194,36 +218,11 @@ section{padding:78px 0;}
 /* ---------- animated editor ----------
    Motion is added only once the figure scrolls into view, via .play on the .wf.
    Everything degrades to the finished frame when reduced motion is preferred. */
-.wf .typ{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;}
-.wf.play .typ{animation:type 2.2s steps(22,end) 1.1s forwards;}
-@keyframes type{from{width:0;} to{width:9.1em;}}
-.wf .cur1,.wf .cur2{opacity:1;}
-.wf.play .cur1{animation:blink 1.05s step-end infinite;}
-.wf.play .cur2{animation:blink 1.05s step-end infinite, nudge .5s var(--ease) .9s both;}
-@keyframes blink{0%,55%{opacity:1;}56%,100%{opacity:.15;}}
-@keyframes nudge{from{transform:translateY(-19px);}to{transform:none;}}
+.wf .typ{display:inline-block;white-space:nowrap;}
 .wf .live{display:inline-flex;align-items:center;gap:5px;}
 .wf .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ED9A0;}
-.wf.play .live::before{animation:pulse 1.8s var(--ease) infinite;}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(126,217,160,.55);}70%{box-shadow:0 0 0 6px rgba(126,217,160,0);}100%{box-shadow:0 0 0 0 rgba(126,217,160,0);}}
-.wf .typing{opacity:0;font-family:Inter,sans-serif;}
-.wf.play .typing{animation:fadecycle 5.6s var(--ease) .9s infinite;}
-@keyframes fadecycle{0%{opacity:0;}8%{opacity:1;}58%{opacity:1;}66%,100%{opacity:0;}}
-.wf.play .typ{animation-iteration-count:infinite;animation-duration:5.6s;
-  animation-name:typeloop;animation-timing-function:linear;animation-delay:.9s;}
-@keyframes typeloop{
-  0%{width:0;}
-  6%{width:0;}
-  40%{width:9.1em;}
-  92%{width:9.1em;}
-  100%{width:0;}
-}
 .animbadge{position:absolute;right:9px;bottom:30px;z-index:3;background:rgba(15,42,82,.82);color:#DDE3EC;
   font:600 9px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:5px;}
-@media (prefers-reduced-motion:reduce){
-  .wf.play .typ,.wf.play .cur1,.wf.play .cur2,.wf.play .live::before,.wf.play .typing{animation:none;}
-  .wf .typ{width:9.1em;} .wf .typing{opacity:1;}
-}
 
 /* ---------- discovery log figure ---------- */
 .wf.log{font:400 11.5px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;}
@@ -276,8 +275,8 @@ section{padding:78px 0;}
 /* ---------- principles ---------- */
 .prins{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
 .prin{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px 26px;}
-.prin .num{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--amber);font-weight:600;margin-bottom:9px;}
-.prin h4{font-size:17px;margin-bottom:8px;letter-spacing:-.005em;}
+.prin .num{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--amber-dk);font-weight:600;margin-bottom:9px;}
+.prin h3{font-size:17px;margin-bottom:8px;letter-spacing:-.005em;}
 .prin p{font-size:14.5px;line-height:1.62;color:var(--body);}
 
 /* ---------- engineering ---------- */
@@ -298,27 +297,26 @@ section{padding:78px 0;}
 .contact .btn.sec{border-color:#2E4A78;color:#D6DFEC;} .contact .btn.sec:hover{border-color:#7E93B2;background:rgba(255,255,255,.05);}
 footer{padding:34px 0 46px;text-align:center;font-size:13.5px;color:var(--muted);}
 
-/* ---------- motion ---------- */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
-.rv.in{opacity:1;transform:none;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .rv{opacity:1;transform:none;transition:none;}
+  .btn,.nav .cv{transition:none;}
+  .btn:active,.nav .cv:active{transform:none;}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .nav{background:var(--paper);backdrop-filter:none;}
 }
 @media (max-width:860px){
-  .strip{grid-template-columns:repeat(2,1fr);}
   .grid2{grid-template-columns:1fr;}
   .blk{border-right:none;}
   .prins{grid-template-columns:1fr;}
   .engrow{flex-direction:column;gap:6px;}
   .engrow .w{width:auto;}
-  .case .top,.blk,.arts{padding-left:22px;padding-right:22px;}
+  .case .top,.blk,.arts,.case-details > summary{padding-left:22px;padding-right:22px;}
   .shot{margin-left:22px;margin-right:22px;}
   .contact{padding:38px 24px;}
 }
 
 /* ================= mobile ================= */
-html,body{overflow-x:hidden;}          /* nothing may cause a sideways scroll */
 img,svg{max-width:100%;height:auto;}
 p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot push the page wide */
 
@@ -342,21 +340,23 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
   .callout{font-size:18px;}
 }
 
+@media (max-width:640px){
+  .nav a.lnk{display:none;}
+}
+
 @media (max-width:560px){
   .wrap{padding:0 18px;}
-  .hero{padding:64px 0 52px;}
+  .hero{padding:44px 0 38px;}
   .hero .lede{font-size:17px;}
   .hero .sub{font-size:14.5px;}
   section{padding:56px 0;}
   .shead{margin-bottom:32px;}
 
-  .strip{grid-template-columns:1fr;}       /* one stat per row, nothing cramped */
-  .strip .cellwrap{padding:18px 20px;display:flex;align-items:baseline;gap:12px;}
-  .strip .n{font-size:25px;flex:0 0 auto;}
-  .strip .l{margin-top:0;font-size:13px;}
+  .work-index{grid-template-columns:1fr;gap:8px;margin-bottom:24px;}
+  .work-index a{padding:12px 15px;}
 
   .case{border-radius:13px;}
-  .case .top,.blk,.arts{padding-left:18px;padding-right:18px;}
+  .case .top,.blk,.arts,.case-details > summary{padding-left:18px;padding-right:18px;}
   .case h3{font-size:23px;}
   .case .oneline{font-size:15.5px;}
   .blk{padding-top:20px;padding-bottom:20px;}
@@ -364,7 +364,6 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
   .fig{margin-left:18px;margin-right:18px;}
 
   .arts{gap:7px;}
-  .art{padding:9px 13px;}                  /* ~40px tall, thumb friendly */
   .btn{padding:13px 20px;}
   .nav .cv{padding:10px 15px;}
 
@@ -374,7 +373,6 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 }
 
 @media (max-width:400px){
-  .nav a.lnk{display:none;}                /* only at the very narrow end */
   .figscroll .wf{min-width:520px;}
   .hero h1{font-size:33px;}
   .case h3{font-size:21px;}
@@ -384,7 +382,8 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 </head>
 <body>
 
-<nav class="nav">
+<a href="#main" class="skip">Skip to content</a>
+<nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a href="#top" class="me">Saaketh Balachendil</a>
     <span class="sp"></span>
@@ -398,57 +397,335 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 </nav>
 
 <!-- ================= HERO ================= -->
+<main id="main" tabindex="-1">
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Product management · Gainesville, Florida</div>
-    <h1>I write the requirements,<br/>and I <em>read the pull request</em>.</h1>
-    <p class="lede">Technical product manager with an engineering foundation. I spent two years shipping production
-      backend, payments and mobile features, then moved to product, where I now own
-      <strong>discovery, requirements and go to market</strong>.</p>
-    <p class="sub">Most recently at Tvisha Technologies, defining two new modules for Troop Messenger,
-      a secure collaboration platform deployed on premise and in air gapped environments for government,
-      defence and regulated enterprise customers. MS Computer Science candidate at the University of Florida.</p>
+    <div class="eyebrow">Product management · Software engineering</div>
+    <h1>I write the requirements.<br/>I can <em>build the prototype</em>, too.</h1>
+    <p class="lede">I’ve shipped tools for neighborhood stores, scoped secure collaboration features, and changed what I built after talking to electricians. I like owning the work from the first user conversation to finding out what changed.</p>
+    <p class="sub">University of Florida CS master’s student, graduating May 2027. Open to early-career product management and product engineering roles.</p>
     <div class="ctas">
-      <a class="btn pri" href="#work">See the work &rarr;</a>
-      <a class="btn sec" href="mailto:s.balachendil@ufl.edu">s.balachendil@ufl.edu</a>
-      <a class="btn sec" href="https://linkedin.com/in/saaketh-bala" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn pri" href="#work">See selected work &darr;</a>
+      <a class="btn sec" href="Saaketh_Balachendil_Resume_PM.pdf" target="_blank" rel="noopener">PM resume (PDF)</a>
     </div>
   </div>
 </header>
 
-<div class="strip">
-  <div class="cellwrap"><div class="n">6 &rarr; 4</div><div class="l">Steps removed from the core user task</div></div>
-  <div class="cellwrap"><div class="n">+15%</div><div class="l">30 day retention, 5,000 customers, from A/B testing</div></div>
-  <div class="cellwrap"><div class="n">15+</div><div class="l">Discovery interviews that overturned my own thesis</div></div>
-  <div class="cellwrap"><div class="n">5,000</div><div class="l">Customers on a product live in the App Store and Play Store</div></div>
-</div>
-
 <!-- ================= WORK ================= -->
 <section id="work">
   <div class="wrap">
-    <div class="shead rv">
-      <div class="tag">Case studies</div>
-      <h2>Four problems, and what I actually decided</h2>
-      <p>Each of these includes the trade off I made, because the decision is the part worth
-        reading. Where something did not ship, I say so.</p>
+    <div class="shead">
+      <div class="tag">Selected work</div>
+      <h2>What I owned and what changed</h2>
+      <p>Production releases, product prototypes, and the decisions behind them.</p>
     </div>
+    <ul class="work-index">
+      <li><a href="#misrut"><span class="work-label">Bunderbrains · Production release</span><span class="work-title">QR ordering for neighborhood stores</span><span class="work-proof">Owned the release. Merchants processed orders 20% faster.</span></a></li>
+      <li><a href="#nexsetu"><span class="work-label">NexSetu · Research and prototype</span><span class="work-title">Rethinking hiring for electrical contractors</span><span class="work-proof">15+ interviews shifted the product from matching to candidate evidence.</span></a></li>
+      <li><a href="#jointly-code"><span class="work-label">Tvisha · Internal demo</span><span class="work-title">Collaborative editing for secure environments</span><span class="work-proof">Wrote requirements and built a working demo for the team to evaluate.</span></a></li>
+      <li><a href="#knowledge-management"><span class="work-label">Tvisha · Product design</span><span class="work-title">Knowledge search without leaving the task</span><span class="work-proof">Cut a core workflow from six steps to four in wireframes.</span></a></li>
+    </ul>
 
-    <!-- ---------- CASE 1 : KM ---------- -->
-    <article class="case rv">
+    <!-- misrut -->
+    <article class="case" id="misrut" aria-labelledby="misrut-title">
+      <div class="top">
+        <div class="meta">
+          <span class="chip co">Bunderbrains</span>
+          <span class="chip role">Software Developer (Part-time)</span>
+          <span class="chip when">Sep 2023 to Jun 2025</span>
+          <span class="chip stat">Shipped to production</span>
+        </div>
+        <h3 id="misrut-title">misrut: in-store ordering for neighborhood stores</h3>
+        <p class="oneline">I owned the release of QR-based in-store ordering from development through launch. Merchants processed orders 20% faster after the release.</p>
+        <p>Both apps are available only in India.</p>
+        <ul class="store-links" aria-label="Indian App Store and Google Play listings">
+          <li><a class="source-link" href="https://apps.apple.com/in/app/misrut/id6475289810">misrut on the App Store</a></li>
+          <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.app&amp;gl=IN">misrut on Google Play</a></li>
+          <li><a class="source-link" href="https://apps.apple.com/in/app/misrut-partner/id6479201743">misrut Partner on the App Store</a></li>
+          <li><a class="source-link" href="https://play.google.com/store/apps/details?id=com.misrut.merchant&amp;gl=IN">misrut Partner on Google Play</a></li>
+        </ul>
+      </div>
+      <details class="case-details">
+        <summary>Read the misrut case study</summary>
+        <div class="grid2">
+          <div class="blk">
+            <h4>The problem</h4>
+            <p>Neighborhood stores in India needed a simple way to take digital orders as quick commerce grew. misrut let shoppers order from their preferred stores, while misrut Partner gave merchants a place to manage orders and deliveries.</p>
+          </div>
+          <div class="blk">
+            <h4>What I owned</h4>
+            <p>I worked across teams to build and release QR ordering so in-store customers could start an order by scanning a code. I also shipped a PhonePe payment flow that cut checkout time by two seconds.</p>
+          </div>
+          <div class="blk full">
+            <h4>What changed after launch</h4>
+            <p>Merchants processed orders 20% faster with the QR workflow. In a separate initiative, I ran A/B tests and used Redash to analyze results that contributed to a 15% improvement in 30-day retention across 5,000+ customers.</p>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <!-- NexSetu -->
+    <article class="case" id="nexsetu" aria-labelledby="nexsetu-title">
+      <div class="top">
+        <div class="meta">
+          <span class="chip co">NexSetu</span>
+          <span class="chip role">Founder, solo</span>
+          <span class="chip when">May to Sep 2026</span>
+          <span class="chip stat">Research and working prototype</span>
+        </div>
+        <h3 id="nexsetu-title">NexSetu: from job matching to candidate evidence</h3>
+        <p class="oneline">I went in assuming electrical contractors needed more applicants. After 15+ interviews, I rebuilt the prototype around a question that came up in discovery: had this candidate done the specific work before?</p>
+        <a class="source-link" href="https://github.com/saaketh-coder/NexSetu" target="_blank" rel="noopener">View the original matching build on GitHub &nearr;</a>
+      </div>
+
+      <details class="case-details">
+        <summary>Read the NexSetu case study</summary>
+      <figure class="fig">
+        <div class="wf log">
+          <div class="tb"><b>Nex<i>Setu</i></b><span class="pill">Discovery log</span>
+            <span>15+ interviews</span><span class="cls">Original thesis retired</span></div>
+
+          <div class="lg">
+            <div class="lgr dead">
+              <div class="v"><div class="vn">v1</div><div class="vs">Retired</div></div>
+              <div class="bar"></div>
+              <div class="c">
+                <div class="bel">The trade is short of electricians. Build better matching.</div>
+                <div class="ev">Four recruiters said independently that the strongest electricians are not
+                  applying to anything. A workforce director put it flatly: <em>there are plenty of people</em>.</div>
+                <div class="src"><b>Killed by</b> · recruiters ×4, workforce development director</div>
+              </div>
+            </div>
+
+            <div class="lgr dead">
+              <div class="v"><div class="vn">v2</div><div class="vs">Retired</div></div>
+              <div class="bar"></div>
+              <div class="c">
+                <div class="bel">Build a comprehensive work record, including omitted employers.</div>
+                <div class="ev">I ruled out four directions before building because of data-sharing and fair-chance hiring concerns. One would have drawn attention to employers a candidate had left off their resume.</div>
+                <div class="src"><b>Decision input</b> · data-sharing and fair-chance constraints</div>
+              </div>
+            </div>
+
+            <div class="lgr dead">
+              <div class="v"><div class="vn">v3</div><div class="vs">Retired</div></div>
+              <div class="bar"></div>
+              <div class="c">
+                <div class="bel">Everything after certification is invisible.</div>
+                <div class="ev">It is not invisible, it is unwritten. Reputation moves by phone call between
+                  people who already know each other. He <em>fields those calls most days</em>.</div>
+                <div class="src"><b>Killed by</b> · journeyman cable splicer</div>
+              </div>
+            </div>
+
+            <div class="lgr dead">
+              <div class="v"><div class="vn">v4</div><div class="vs">Retired</div></div>
+              <div class="bar"></div>
+              <div class="c">
+                <div class="bel">The network stops at the state line. Storm work is where it breaks.</div>
+                <div class="ev">In the network he described, crews can call past employers across state lines. Travel helps <em>build</em> connections, and new workers start earning a reputation on the job.</div>
+                <div class="src"><b>Killed by</b> · same source, same thread</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lgf">
+            <span><b>4</b> assumptions revisited</span>
+          </div>
+        </div>
+        <figcaption>The discovery log shows four assumptions I revised and the evidence that changed my mind.</figcaption>
+      </figure>
+
+      <div class="grid2">
+        <div class="blk">
+          <h4>The situation</h4>
+          <p>The skilled trades are described everywhere as short of electricians. I assumed the bottleneck was
+            supply and matching, and that a better platform would help.</p>
+          <p>I had never worked in the trade. So before scaling anything I went and asked the people who had.</p>
+        </div>
+        <div class="blk">
+          <h4>What I did</h4>
+          <ul>
+            <li>Ran 15+ discovery interviews with contractor principals, association executives, recruiters and
+              journeymen, including people in union and merit shop settings</li>
+            <li>Mapped the existing credentialing landscape across NCCER, DOL registered apprenticeship, RAPIDS
+              and state licensure to establish what was already portable</li>
+            <li>Built the platform end to end as sole engineer: FastAPI and async SQLAlchemy backend, React 19
+              and TypeScript frontend, with backend tests for matching and review workflows</li>
+          </ul>
+        </div>
+
+        <div class="blk hilite full">
+          <h4>What changed after discovery</h4>
+          <p class="callout">A better match score didn’t tell a contractor whether someone had done the work.</p>
+          <p style="margin-top:14px;">I built a review workflow that separates evidence linked to a source from claims that still need checking. A contractor can review why someone made the shortlist, ask for more proof, or pass.</p>
+        </div>
+
+        <div class="blk hilite full">
+          <h4>Where AI helped</h4>
+          <p>Language models help extract information from job descriptions and resumes. Embeddings help surface related credential names, but similarity is not verification. The ranking uses explicit rules for inputs like pay, distance, and availability. The contractor makes the decision.</p>
+        </div>
+
+        <div class="blk teal">
+          <h4>What I chose not to build</h4>
+          <p>I ruled out four directions because of data-sharing and fair-chance hiring concerns. One would have surfaced employers a candidate had chosen to leave off their resume.</p>
+        </div>
+        <div class="blk teal">
+          <h4>What a cable splicer taught me</h4>
+          <p>I assumed reputation that wasn’t written down was hard to access. A journeyman cable splicer described how his crews called previous employers across states. That changed how I thought about where a formal record might help.</p>
+        </div>
+
+        <div class="blk full">
+          <h4>Where it stands</h4>
+          <p>I set aside the marketplace idea. The public repository and website show that earlier build. The candidate review workflow is a local working prototype; it is not in the public repository or in use by customers.</p>
+        </div>
+      </div>
+
+      <div class="arts">
+        <span class="lbl">Deliverables</span>
+        <span class="art">Discovery record, 15+ interviews</span>
+        <span class="art">Credentialing landscape map</span>
+        <span class="art">Ruled out directions, with reasons</span>
+      </div>
+      </details>
+    </article>
+
+    <!-- Jointly Code -->
+    <article class="case" id="jointly-code" aria-labelledby="jointly-title">
       <div class="top">
         <div class="meta">
           <span class="chip co">Tvisha Technologies</span>
           <span class="chip role">Product Management Intern</span>
-          <span class="chip when">2026</span>
-          <span class="chip stat">Specified, handed to engineering</span>
+          <span class="chip when">Jun to Aug 2026</span>
+          <span class="chip stat">Working internal demo</span>
         </div>
-        <h3>Knowledge Management for a secure collaboration platform</h3>
-        <p class="oneline">A requirements document specified a personalised knowledge home. After walking the
-          real user journey I argued the front door was wrong, and reduced the core task from six steps to four.</p>
+        <h3 id="jointly-title">Jointly Code: designing and prototyping collaborative editing</h3>
+        <p class="oneline">I wrote requirements for a shared editor that could run inside a secure network, then built a working demo so the team could judge the experience directly.</p>
       </div>
 
-            <figure class="fig">
-        <div class="figscroll"><div class="wf" role="img" aria-label="Wireframe: a knowledge search panel opened over a caseworker's live case, showing an answering paragraph with a freshness band and owner">
+      <details class="case-details">
+        <summary>Read the Jointly Code case study</summary>
+      <figure class="fig">
+        <div class="figscroll" tabindex="0" role="region" aria-label="Scrollable collaborative editor illustration"><div class="wf ed" role="img" aria-label="Illustration of the prototype: two collaborators editing the same file with visible cursors and a sync status bar">
+          <span class="animbadge">Prototype illustration</span>
+          <div class="tb"><b>Jointly <i>Code</i></b><span class="pill">benefits-service</span>
+            <span style="font-family:Inter,sans-serif;">Room <span class="kb">rc-4471</span></span>
+            <span class="cls">ON PREMISE</span></div>
+          <div class="bd" style="min-height:210px;">
+            <div class="nv" style="width:118px;font-family:Inter,sans-serif;">
+              <h6>Files</h6>
+              <div class="r on">eligibility.py</div>
+              <div class="r">thresholds.py</div>
+              <div class="r">tests/</div>
+              <h6>In this room</h6>
+              <div class="r" style="display:flex;align-items:center;gap:6px;">
+                <span class="av" style="background:#0B4F53;">P</span>Priya</div>
+              <div class="r" style="display:flex;align-items:center;gap:6px;">
+                <span class="av" style="background:#C2410C;">D</span>Denise</div>
+            </div>
+            <div class="sh">
+              <div class="tabs"><span class="on">eligibility.py</span><span>thresholds.py</span>
+                <span class="prs" style="padding:5px 11px;">
+                  <span class="av" style="background:#0B4F53;">P</span>
+                  <span class="av" style="background:#C2410C;">D</span>
+                </span>
+              </div>
+              <div class="code">
+                <div class="ln"><span class="n">14</span><span><span class="kwd">def</span> <span class="fn">weekly_threshold</span>(claim):</span></div>
+                <div class="ln"><span class="n">15</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># rates circular RC-2026-04</span></span></div>
+                <div class="ln"><span class="n">16</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kwd">return</span> <span class="str">168.00</span><span class="cur1"></span></span></div>
+                <div class="ln"><span class="n">17</span><span></span></div>
+                <div class="ln"><span class="n">18</span><span><span class="kwd">def</span> <span class="fn">tapered_amount</span>(earnings):</span></div>
+                <div class="ln"><span class="n">19</span><span>&nbsp;&nbsp;&nbsp;&nbsp;excess = earnings - <span class="fn">weekly_threshold</span>()</span></div>
+                <div class="ln"><span class="n">20</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="typ"><span class="kwd">return</span> excess * <span class="str">0.40</span></span><span class="cur2"></span></span></div>
+              </div>
+              <div class="sb"><span class="live">Synced</span>
+                <span>CRDT · no central lock</span><span style="margin-left:auto;">Committed to Forgejo · 3 min ago</span></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <p class="swipe">Swipe to see the full screen &rarr;</p>
+        <figcaption><b>Illustration reconstructed from the working build.</b> Two collaborators can edit the same file without locking it. The status bar shows sync and repository status.</figcaption>
+      </figure>
+
+      <div class="grid2">
+        <div class="blk">
+          <h4>The situation</h4>
+          <p>Customers deploy on premise and often air gapped. Any collaborative editing feature had to work
+            with no external services, and every dependency had to survive a licence review.</p>
+        </div>
+        <div class="blk">
+          <h4>What I did</h4>
+          <ul>
+            <li>Wrote the functional specification, user stories and acceptance criteria</li>
+            <li>Ran a build versus buy evaluation across eight open source components</li>
+            <li>Built a clickable prototype, then a working demo in Node.js with WebSockets and a CRDT for conflict-free concurrent editing</li>
+            <li>Wrote a run guide for a non technical stakeholder so the demo did not need me in the room</li>
+          </ul>
+        </div>
+
+        <div class="blk hilite full">
+          <h4>The call I had to argue for</h4>
+          <p class="callout">Open core is not open source, and on premise customers find that out at the worst
+            possible moment.</p>
+          <p style="margin-top:14px;">Several obvious candidates were open core: the free edition is genuinely
+            open, but the features an enterprise actually needs sit behind a proprietary licence. In an air gapped
+            deployment where the customer may require the whole source, that is a commitment you cannot walk back.
+            I rejected them in favour of fully open alternatives, which cost us some polish and removed a
+            category of risk.</p>
+        </div>
+
+        <div class="blk teal">
+          <h4>Why I built a demo</h4>
+          <p>The team could try the workflow before committing engineering time to the full implementation.</p>
+        </div>
+        <div class="blk teal">
+          <h4>Engineering detail I am proud of</h4>
+          <p>I found and fixed a data loss defect where debounced writes were cancelled rather than forced on
+            flush, so the most recent edits could vanish on shutdown. Verified with a two client end to end sync test.</p>
+          <p>The kind of bug that only shows up under a specific shutdown sequence, and the kind you have to
+            reason about rather than observe.</p>
+        </div>
+
+        <div class="blk full">
+          <h4>Outcome</h4>
+          <div class="result">
+            <div class="r"><div class="rn">8</div><div class="rl">Components evaluated on licence and deployment</div></div>
+            <div class="r"><div class="rn">2 clients</div><div class="rl">Live sync verified end to end</div></div>
+          </div>
+          <p style="margin-top:16px;color:var(--muted);font-size:14.5px;">This was an internal demo for the team to evaluate, not a production release.</p>
+        </div>
+      </div>
+
+      <div class="arts">
+        <span class="lbl">Deliverables</span>
+        <span class="art">Functional specification</span>
+        <span class="art">Component selection analysis</span>
+        <span class="art">Clickable prototype</span>
+        <span class="art">Working internal demo</span>
+        <span class="art">Non technical run guide</span>
+      </div>
+      </details>
+    </article>
+
+    <!-- Knowledge Management -->
+    <article class="case" id="knowledge-management" aria-labelledby="knowledge-title">
+      <div class="top">
+        <div class="meta">
+          <span class="chip co">Tvisha Technologies</span>
+          <span class="chip role">Product Management Intern</span>
+          <span class="chip when">Jun to Aug 2026</span>
+          <span class="chip stat">Specification and wireframes delivered</span>
+        </div>
+        <h3 id="knowledge-title">Knowledge search without leaving the task</h3>
+        <p class="oneline">I moved search into the user’s existing workflow. In the wireframe prototype, that cut the core task from six steps to four without asking the user to leave their case.</p>
+      </div>
+
+      <details class="case-details">
+        <summary>Read the knowledge management case study</summary>
+      <figure class="fig">
+        <div class="figscroll" tabindex="0" role="region" aria-label="Scrollable knowledge search illustration"><div class="wf" role="img" aria-label="Wireframe: a knowledge search panel opened over a caseworker's simulated case, showing an answer with a freshness band and owner">
           <div class="tb"><b>Troop <i>Messenger</i></b><span class="pill">Case working</span>
             <span>Knowledge <span class="kb">Ctrl K</span></span><span class="cls">OFFICIAL SENSITIVE</span></div>
           <div class="bd">
@@ -509,9 +786,9 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
         </div>
         </div>
         <p class="swipe">Swipe to see the full screen &rarr;</p>
-        <figcaption><b>The core screen.</b> Search invoked by shortcut over the case she is already in.
-          The result is the answering paragraph, not a list of titles, so most questions never require opening
-          the article. The freshness band and owner sit under every result, so she judges trust before she reads.
+        <figcaption><b>Illustrative wireframe with fictional case data.</b> Search opens over the current case.
+          The result is the answering paragraph, not a list of titles, so the caseworker can read it without
+          opening the article. The freshness band and owner sit under every result, so she judges trust before she reads.
           The second result is flagged stale rather than hidden.</figcaption>
       </figure>
 
@@ -527,8 +804,7 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
         <div class="blk">
           <h4>What I did</h4>
           <ul>
-            <li>Mapped the real workflow of a caseworker at a social security office, answering a claimant
-              question mid appointment with nine people waiting</li>
+            <li>Mapped a representative caseworker workflow: answering a claimant’s question without leaving the open case</li>
             <li>Produced 26 annotated wireframes covering the full requirement inventory, mapped to six
               distinct user personas</li>
             <li>Ran competitive analysis across 12 commercial and open source products</li>
@@ -543,8 +819,7 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
           <p style="margin-top:14px;">Counting the steps made the case. Entering through a knowledge home cost six
             steps and forced the caseworker to leave the case she was working in. Invoking search
             <em>over</em> her existing work cost four, and she never left. I kept the home screen, but demoted
-            it from the front door to a workspace landing for the people whose job is knowledge itself,
-            roughly five percent of sessions.</p>
+            it to a workspace for people who manage knowledge content.</p>
         </div>
 
         <div class="blk full" style="padding-bottom:6px;">
@@ -556,9 +831,9 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
               <div class="cmpstep bad"><span class="sn">1</span><span>Leave the case she is working on</span></div>
               <div class="cmpstep bad"><span class="sn">2</span><span>Open the knowledge module</span></div>
               <div class="cmpstep bad"><span class="sn">3</span><span>Find the search box</span></div>
-              <div class="cmpstep bad"><span class="sn">4</span><span>Scan a list of result titles</span></div>
-              <div class="cmpstep bad"><span class="sn">5</span><span>Open an article, find the section</span></div>
-              <div class="cmpstep bad"><span class="sn">6</span><span>Navigate back and re-orient</span></div>
+              <div class="cmpstep bad"><span class="sn">4</span><span>Enter the question and scan result titles</span></div>
+              <div class="cmpstep bad"><span class="sn">5</span><span>Open an article and read the answer</span></div>
+              <div class="cmpstep bad"><span class="sn">6</span><span>Return to the case, ready to continue work</span></div>
               <div class="cmptot"><span>6 steps</span><span style="color:#8A2D1D;">She left the task</span></div>
             </div>
             <div class="cmpcol win">
@@ -567,21 +842,17 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
               <div class="cmpstep good"><span class="sn">1</span><span>Press the shortcut, case stays on screen</span></div>
               <div class="cmpstep good"><span class="sn">2</span><span>Type the question as she would say it</span></div>
               <div class="cmpstep good"><span class="sn">3</span><span>Read the answering paragraph in the result</span></div>
-              <div class="cmpstep good"><span class="sn">4</span><span>Insert into the case note, or close</span></div>
+              <div class="cmpstep good"><span class="sn">4</span><span>Close search, ready to continue work</span></div>
               <div style="height:64px;"></div>
               <div class="cmptot"><span>4 steps</span><span style="color:#0A6B5E;">She never left</span></div>
             </div>
           </div>
-          <p style="margin-top:14px;font-size:14.5px;color:var(--muted);">Two steps does not sound like much.
-            At a counter handling forty cases a day it is the difference between an officer who checks and
-            an officer who guesses, and a knowledge base that is accurate but unread.</p>
+          <p style="margin-top:14px;font-size:14.5px;color:var(--muted);">Both wireframe flows end with the caseworker back at the case after finding an answer. These are design steps, not measured usage.</p>
         </div>
 
         <div class="blk teal">
           <h4>The trade off</h4>
-          <p>I recommended adding a thin read acknowledgement slice to version one, which the compliance
-            story needed, and paying for it by deferring the public help centre to a later release.</p>
-          <p>Both were wanted. Only one was load bearing for the customers we were actually selling to.</p>
+          <p>I recommended prioritizing read acknowledgments over a public help center in the first version so administrators could track whether required updates had been read.</p>
         </div>
         <div class="blk teal">
           <h4>Where I said no to AI</h4>
@@ -594,171 +865,40 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
         <div class="blk full">
           <h4>Outcome</h4>
           <div class="result">
-            <div class="r"><div class="rn">6 &rarr; 4</div><div class="rl">Steps in the core task</div></div>
+            <div class="r"><div class="rn">6 &rarr; 4</div><div class="rl">Steps in the wireframe workflow</div></div>
             <div class="r"><div class="rn">26</div><div class="rl">Wireframes, 6 personas</div></div>
             <div class="r"><div class="rn">40+</div><div class="rl">Requirements mapped</div></div>
-            <div class="r"><div class="rn">$28K</div><div class="rl">Estimated annual displacement per 500 seats,
-              from a competitor end of life window I identified</div></div>
           </div>
-          <p style="margin-top:16px;color:var(--muted);font-size:14.5px;">Status: specification and wireframes
-            delivered and presented to leadership. Build had not begun when my internship ended, so there is no
-            post launch metric here, and I would rather say that than imply one.</p>
+          <p style="margin-top:16px;color:var(--muted);font-size:14.5px;">I delivered the specification and wireframes and presented them to leadership. Implementation had not begun when my internship ended.</p>
         </div>
       </div>
 
       <div class="arts">
-        <span class="lbl">Artifacts</span>
+        <span class="lbl">Deliverables</span>
         <span class="art">Context first wireframes, 26 screens</span>
         <span class="art">Requirements analysis</span>
         <span class="art">Market and competitor deck</span>
         <span class="art">User journey, dual perspective</span>
         <span class="art">Benefits document by user type</span>
       </div>
+      </details>
     </article>
 
-    <!-- ---------- CASE 2 : JOINTLY CODE ---------- -->
-    <article class="case rv">
-      <div class="top">
-        <div class="meta">
-          <span class="chip co">Tvisha Technologies</span>
-          <span class="chip role">Product Management Intern</span>
-          <span class="chip when">2026</span>
-          <span class="chip stat">Working MVP built and demonstrated</span>
-        </div>
-        <h3>Jointly Code, a collaborative development workspace</h3>
-        <p class="oneline">Troop Messenger had a basic in call code editor. I scoped it into a real product,
-          then built the prototype myself so the concept could be judged on a demo rather than a document.</p>
-      </div>
-
-            <figure class="fig">
-        <div class="figscroll"><div class="wf ed anim" role="img" aria-label="Animated illustration: a collaborative code editor with two named cursors, one of them typing on the same file, presence avatars and a live connection status bar">
-          <span class="animbadge">Animated illustration</span>
-          <div class="tb"><b>Jointly <i>Code</i></b><span class="pill">benefits-service</span>
-            <span style="font-family:Inter,sans-serif;">Room <span class="kb">rc-4471</span></span>
-            <span class="cls">ON PREMISE</span></div>
-          <div class="bd" style="min-height:210px;">
-            <div class="nv" style="width:118px;font-family:Inter,sans-serif;">
-              <h6>Files</h6>
-              <div class="r on">eligibility.py</div>
-              <div class="r">thresholds.py</div>
-              <div class="r">tests/</div>
-              <h6>In this room</h6>
-              <div class="r" style="display:flex;align-items:center;gap:6px;">
-                <span class="av" style="background:#0B4F53;">P</span>Priya</div>
-              <div class="r" style="display:flex;align-items:center;gap:6px;">
-                <span class="av" style="background:#C2410C;">D</span>Denise</div>
-            </div>
-            <div class="sh">
-              <div class="tabs"><span class="on">eligibility.py</span><span>thresholds.py</span>
-                <span class="prs" style="padding:5px 11px;">
-                  <span class="av" style="background:#0B4F53;">P</span>
-                  <span class="av" style="background:#C2410C;">D</span>
-                </span>
-              </div>
-              <div class="code">
-                <div class="ln"><span class="n">14</span><span><span class="kwd">def</span> <span class="fn">weekly_threshold</span>(claim):</span></div>
-                <div class="ln"><span class="n">15</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># rates circular RC-2026-04</span></span></div>
-                <div class="ln"><span class="n">16</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kwd">return</span> <span class="str">168.00</span><span class="cur1"></span></span></div>
-                <div class="ln"><span class="n">17</span><span></span></div>
-                <div class="ln"><span class="n">18</span><span><span class="kwd">def</span> <span class="fn">tapered_amount</span>(earnings):</span></div>
-                <div class="ln"><span class="n">19</span><span>&nbsp;&nbsp;&nbsp;&nbsp;excess = earnings - <span class="fn">weekly_threshold</span>()</span></div>
-                <div class="ln"><span class="n">20</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="typ"><span class="kwd">return</span> excess * <span class="str">0.40</span></span><span class="cur2"></span></span></div>
-              </div>
-              <div class="sb"><span class="live">Synced</span>
-                <span class="typing" style="color:#F0B9A8;">Denise is typing</span>
-                <span>CRDT · no central lock</span><span style="margin-left:auto;">Committed to Forgejo · 3 min ago</span></div>
-            </div>
-          </div>
-        </div>
-        </div>
-        <p class="swipe">Swipe to see the full screen &rarr;</p>
-        <figcaption><b>The interaction, animated.</b> Denise types on line 20 while Priya holds line 16.
-          Conflict free replicated data types mean there is no central lock and no merge dialog, which matters
-          because the whole system runs inside the customer's network with no external service. The status bar
-          is the part reviewers asked about most: it shows the session is live and where the code went.
-          <span style="color:var(--muted);">Animated illustration of the interaction, reconstructed from
-          the working build.</span></figcaption>
-      </figure>
-      -->
-
-      <div class="grid2">
-        <div class="blk">
-          <h4>The situation</h4>
-          <p>Customers deploy on premise and often air gapped. Any collaborative editing feature had to work
-            with no external services, and every dependency had to survive a licence review.</p>
-        </div>
-        <div class="blk">
-          <h4>What I did</h4>
-          <ul>
-            <li>Wrote the functional specification, user stories and acceptance criteria</li>
-            <li>Ran a build versus buy evaluation across eight open source components</li>
-            <li>Built an 18 screen clickable prototype, then a working MVP in Node.js and WebSocket using a
-              CRDT for conflict free concurrent editing</li>
-            <li>Wrote a run guide for a non technical stakeholder so the demo did not need me in the room</li>
-          </ul>
-        </div>
-
-        <div class="blk hilite full">
-          <h4>The call I had to argue for</h4>
-          <p class="callout">Open core is not open source, and on premise customers find that out at the worst
-            possible moment.</p>
-          <p style="margin-top:14px;">Several obvious candidates were open core: the free edition is genuinely
-            open, but the features an enterprise actually needs sit behind a proprietary licence. In an air gapped
-            deployment where the customer may require the whole source, that is a commitment you cannot walk back.
-            I rejected them in favour of fully open alternatives, which cost us some polish and removed a
-            category of risk.</p>
-        </div>
-
-        <div class="blk teal">
-          <h4>The trade off</h4>
-          <p>Building the MVP myself cost roughly a week of my own time. It bought a same week demo instead of a
-            full engineering sprint spent on a concept nobody had validated.</p>
-          <p>An estimated three to four developer weeks of speculative build avoided, and a decision made on
-            something people could actually use.</p>
-        </div>
-        <div class="blk teal">
-          <h4>Engineering detail I am proud of</h4>
-          <p>I found and fixed a data loss defect where debounced writes were cancelled rather than forced on
-            flush, so the most recent edits could vanish on shutdown. Verified with a two client end to end sync test.</p>
-          <p>The kind of bug that only shows up under a specific shutdown sequence, and the kind you have to
-            reason about rather than observe.</p>
-        </div>
-
-        <div class="blk full">
-          <h4>Outcome</h4>
-          <div class="result">
-            <div class="r"><div class="rn">18</div><div class="rl">Prototype screens</div></div>
-            <div class="r"><div class="rn">8</div><div class="rl">Components evaluated on licence and deployment</div></div>
-            <div class="r"><div class="rn">3 to 4</div><div class="rl">Developer weeks of speculative build avoided, estimated</div></div>
-            <div class="r"><div class="rn">2 clients</div><div class="rl">Live sync verified end to end</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="arts">
-        <span class="lbl">Artifacts</span>
-        <span class="art">Functional specification</span>
-        <span class="art">Component selection analysis</span>
-        <span class="art">Clickable prototype, 18 screens</span>
-        <span class="art">Working MVP</span>
-        <span class="art">Non technical run guide</span>
-      </div>
-    </article>
-
-    <!-- ---------- CASE 3 : CHANNEL ---------- -->
-    <article class="case rv">
+    <!-- Channel partners -->
+    <article class="case" id="channel-partners" aria-labelledby="channel-title">
       <div class="top">
         <div class="meta">
           <span class="chip co">Tvisha Technologies</span>
           <span class="chip role">Go to market</span>
-          <span class="chip when">2026</span>
+          <span class="chip when">Jun to Aug 2026</span>
           <span class="chip stat">Pipeline delivered</span>
         </div>
-        <h3>Building an international channel partner pipeline</h3>
-        <p class="oneline">I got the targeting wrong at the start. What I did next is the reason this
-          case study is here.</p>
+        <h3 id="channel-title">A better qualification process for channel partners</h3>
+        <p class="oneline">Sales feedback exposed a flaw in my first prospect list. I built a three-question rubric and applied it to more than 180 reseller and distributor prospects.</p>
       </div>
 
+      <details class="case-details">
+        <summary>Read the channel partner case study</summary>
       <div class="grid2">
         <div class="blk">
           <h4>The situation</h4>
@@ -766,13 +906,10 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
             government and defence buyers. I was asked to build the pipeline from a standing start.</p>
         </div>
         <div class="blk">
-          <h4>What went wrong, and who told me</h4>
-          <p>My VP of Sales reviewed the first lists and found a pattern I had missed. A significant share of my
-            targets ran partner programmes designed to recruit <em>us</em> as a reseller of <em>their</em>
+          <h4>What sales feedback revealed</h4>
+          <p>The sales team reviewed my first lists and found a pattern I had missed. Some
+            targets ran partner programs designed to recruit <em>us</em> as a reseller of <em>their</em>
             products, which is the reverse of what the business needed.</p>
-          <p>He was senior to me, he was right, and he was blunt about it. The useful part was not taking the
-            correction well. It was working out that he had found a symptom, and that the list was going to keep
-            regenerating itself until someone fixed the filter underneath it.</p>
         </div>
 
         <div class="blk hilite full">
@@ -789,7 +926,7 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
         <div class="blk full">
           <h4>Outcome</h4>
           <div class="result">
-            <div class="r"><div class="rn">180+</div><div class="rl">Qualified targets</div></div>
+            <div class="r"><div class="rn">180+</div><div class="rl">Prospects assessed</div></div>
             <div class="r"><div class="rn">9</div><div class="rl">Structured batches</div></div>
             <div class="r"><div class="rn">3</div><div class="rl">Regions: North America, EMEA, APAC</div></div>
             <div class="r"><div class="rn">3</div><div class="rl">Question qualification test, applied before entry</div></div>
@@ -800,198 +937,13 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
       </div>
 
       <div class="arts">
-        <span class="lbl">Artifacts</span>
+        <span class="lbl">Deliverables</span>
         <span class="art">Qualification framework</span>
         <span class="art">Partner pipeline, 9 batches</span>
         <span class="art">Outreach sequences</span>
         <span class="art">Progress report to leadership</span>
       </div>
-    </article>
-
-    <!-- ---------- CASE 4 : NEXSETU ---------- -->
-    <article class="case rv">
-      <div class="top">
-        <div class="meta">
-          <span class="chip co">NexSetu</span>
-          <span class="chip role">Founder, solo</span>
-          <span class="chip when">May - Sep 2026</span>
-          <span class="chip stat">Thesis retired after discovery</span>
-        </div>
-        <h3>NexSetu, a product I stopped building</h3>
-        <p class="oneline">I set out to fix hiring in the skilled trades. Fifteen practitioner interviews
-          overturned my thesis three times, and a journeyman lineman delivered the fourth correction by
-          explaining that the problem I was solving had already been solved without software.</p>
-      </div>
-
-      <figure class="fig">
-        <div class="wf log" role="img" aria-label="Discovery decision log showing four product theses, each struck through, with the evidence and the practitioner who overturned it">
-          <div class="tb"><b>Nex<i>Setu</i></b><span class="pill">Discovery log</span>
-            <span>15+ interviews</span><span class="cls">Thesis retired</span></div>
-
-          <div class="lg">
-            <div class="lgr dead">
-              <div class="v"><div class="vn">v1</div><div class="vs">Retired</div></div>
-              <div class="bar"></div>
-              <div class="c">
-                <div class="bel">The trade is short of electricians. Build better matching.</div>
-                <div class="ev">Four recruiters said independently that the strongest electricians are not
-                  applying to anything. A workforce director put it flatly: <em>there are plenty of people</em>.</div>
-                <div class="src"><b>Killed by</b> · recruiters ×4, workforce development director</div>
-              </div>
-            </div>
-
-            <div class="lgr dead">
-              <div class="v"><div class="vn">v2</div><div class="vs">Retired</div></div>
-              <div class="bar"></div>
-              <div class="c">
-                <div class="bel">The constraint is employer trust. Build the verified work record.</div>
-                <div class="ev">Legal review eliminated four directions before any engineering:
-                  consumer reporting law, labor law, and fair chance hiring norms. One would have surfaced
-                  employers a candidate omitted, landing hardest on <em>people this trade deliberately hires</em>.</div>
-                <div class="src"><b>Killed by</b> · FCRA · NLRA §7 · EEOC criminal history guidance</div>
-              </div>
-            </div>
-
-            <div class="lgr dead">
-              <div class="v"><div class="vn">v3</div><div class="vs">Retired</div></div>
-              <div class="bar"></div>
-              <div class="c">
-                <div class="bel">Everything after certification is invisible.</div>
-                <div class="ev">It is not invisible, it is unwritten. Reputation moves by phone call between
-                  people who already know each other. He <em>fields those calls most days</em>.</div>
-                <div class="src"><b>Killed by</b> · journeyman lineman, published correction</div>
-              </div>
-            </div>
-
-            <div class="lgr dead">
-              <div class="v"><div class="vn">v4</div><div class="vs">Retired</div></div>
-              <div class="bar"></div>
-              <div class="c">
-                <div class="bel">The network stops at the state line. Storm work is where it breaks.</div>
-                <div class="ev">Neither holds. You call where a man came from, and the last employer has a name
-                  even when he does not. Travel is what <em>builds</em> the connections. A worker with no history
-                  starts clean on day one, so the penalty I was designing around does not exist.</div>
-                <div class="src"><b>Killed by</b> · same source, four messages later</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lgf">
-            <span><b>4</b> theses overturned</span>
-            <span><b>4</b> directions eliminated pre build</span>
-            <span><b>0</b> lines of production code written against v2, v3 or v4</span>
-          </div>
-        </div>
-        <figcaption>The discovery record, kept as a decision log. <b>Each thesis is struck through by the
-          evidence that killed it and the person who supplied it.</b> Three of the four corrections came from
-          practitioners I had cold contacted, and two arrived after I published a claim publicly and was
-          told I had it wrong.</figcaption>
-      </figure>
-
-      <div class="grid2">
-        <div class="blk">
-          <h4>The situation</h4>
-          <p>The skilled trades are described everywhere as short of electricians. I assumed the bottleneck was
-            supply and matching, and that a better platform would help.</p>
-          <p>I had never worked in the trade. So before scaling anything I went and asked the people who had.</p>
-        </div>
-        <div class="blk">
-          <h4>What I did</h4>
-          <ul>
-            <li>Ran 15+ discovery interviews with contractor principals, association executives, recruiters and
-              journeymen, including a 49 minute recorded session with an IBEW business manager</li>
-            <li>Worked both sides of an industry that largely does not talk to itself, union and merit shop</li>
-            <li>Mapped the existing credentialing landscape across NCCER, DOL registered apprenticeship, RAPIDS
-              and state licensure to establish what was already portable</li>
-            <li>Built the platform end to end as sole engineer: FastAPI and async SQLAlchemy backend, React 19
-              and TypeScript frontend, 63 passing backend tests</li>
-          </ul>
-        </div>
-
-        <div class="blk hilite full">
-          <h4>The call I had to argue for, with myself</h4>
-          <p class="callout">There is no shortage of applicants. Contractors are sitting on stacks of resumes
-            they do not trust.</p>
-          <p style="margin-top:14px;">Four recruiters told me independently that the strongest electricians are not
-            applying to anything. A workforce development director put it more plainly: there are plenty of people.
-            That killed the premise. The binding constraint was employer trust, not candidate supply, which meant
-            the AI matching engine I had planned would have optimised the wrong side of the market entirely.
-            I retired it and shipped deterministic matching instead, scoring certification overlap, distance, pay
-            alignment and availability, where every result can be explained to the contractor relying on it.</p>
-        </div>
-
-        <div class="blk hilite full">
-          <h4>Where the model earned its place, and where it did not</h4>
-          <p class="callout">Retiring the AI matching engine was not a retreat from AI. It was deciding which
-            half of the problem a model is actually good at.</p>
-          <p style="margin-top:14px;">Certification equivalence is a genuine semantic problem. "EPRI Certified
-            Journeyman Lineman" and "NCCER Level 4 Electrical" are neither string-equal nor unrelated, and no
-            lookup table survives contact with fifty states. So that part runs on embeddings: each certification
-            is vectorised once at 4,096 dimensions and stored in pgvector, and match time computes cosine
-            similarity against every held credential. I calibrated the thresholds by hand, full credit above 0.88,
-            proportional partial credit down to 0.70, nothing below. If pgvector is unavailable or the API key is
-            missing, it falls back to deterministic string matching rather than failing the request.</p>
-          <p style="margin-top:14px;">The same applies to input parsing. Job descriptions, resumes and photographed
-            certificates all go through an LLM, and every one of those paths has a regex fallback behind it.</p>
-          <p style="margin-top:14px;">What I would not let a model touch was the ranking. A contractor looking at
-            a shortlist has to be able to ask why this person is third, and get an answer. So the scoring engine
-            above the embeddings is pure and deterministic: interval overlap for pay, Haversine for distance,
-            heap selection for top-K, tunable weights. The model informs one input. It never decides the outcome.</p>
-        </div>
-
-        <div class="blk teal">
-          <h4>The trade off</h4>
-          <p>I eliminated four candidate product directions against consumer reporting law, labor law and fair
-            chance hiring norms before any engineering commitment.</p>
-          <p>One would have surfaced the employers a candidate had left off their resume. It would have worked.
-            It would also have landed hardest on people with criminal records, who this trade deliberately hires
-            and deliberately does not interrogate about gaps. I did not build it.</p>
-        </div>
-        <div class="blk teal">
-          <h4>What I got wrong, and who corrected me</h4>
-          <p>I published that everything up to the point a worker is certified is recorded and everything after
-            is invisible. A journeyman lineman told me that was wrong, and he was right.</p>
-          <p>It is not invisible. It is not written down. Reputation moves by phone call between people who
-            already know each other, and he fields those calls most days.</p>
-        </div>
-
-        <div class="blk full">
-          <h4>Where it stands</h4>
-          <p>The correction went further than I expected. I had the network stopping at the state line: it does
-            not, because you can always call where a man came from. I had storm and travel work as the place it
-            breaks down: travel is what builds the connections. And I had assumed a worker with no history was at
-            a disadvantage, when in fact his reputation starts on day one of the job.</p>
-          <p style="margin-top:10px;">That last point mattered most. The harm I had spent two months designing
-            around, a formal record that quietly penalises anyone without one, is not a problem this trade
-            currently has. I would have introduced it.</p>
-          <p style="margin-top:16px;color:var(--muted);font-size:14.5px;">Status: no users, no revenue, thesis
-            retired. What I have instead is an evidenced account of how hiring trust actually works in this trade,
-            and a habit of finding out before building rather than after.</p>
-        </div>
-
-        <div class="blk full">
-          <h4>What I committed to anyway</h4>
-          <p>Four reversals in six months invites a fair question: does this person investigate instead of
-            deciding? So it is worth being specific about what I did commit to while all that was going on.</p>
-          <p style="margin-top:10px;">I built the entire platform as the only engineer. FastAPI and async
-            SQLAlchemy over PostgreSQL, React 19 and TypeScript, job posting through matching, interview
-            scheduling and post-hire outcome tracking, 63 backend tests, live license verification against the
-            Texas and Florida state boards, semantic matching on pgvector. I shipped a deterministic scoring
-            engine and defended the choice. I published findings under my own name knowing practitioners would
-            read them, and twice they told me publicly I was wrong.</p>
-          <p style="margin-top:10px;">The reversals were not hesitation. Each one was a decision to stop paying
-            for something, made on evidence, and each was followed by building the next version. What I would not
-            do was keep building a thing fifteen people had told me was aimed at the wrong problem.</p>
-        </div>
-      </div>
-
-      <div class="arts">
-        <span class="lbl">Artifacts</span>
-        <span class="art">Discovery record, 15+ interviews</span>
-        <span class="art">Credentialing landscape map</span>
-        <span class="art">Ruled out directions, with reasons</span>
-        <a class="art" href="https://github.com/saaketh-coder/NexSetu" target="_blank" rel="noopener">Code · FastAPI, React 19, TypeScript, 63 tests &nearr;</a>
-      </div>
+      </details>
     </article>
   </div>
 </section>
@@ -999,49 +951,30 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 <!-- ================= HOW I WORK ================= -->
 <section id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
-    <div class="shead rv">
+    <div class="shead">
       <div class="tag">How I work</div>
-      <h2>Six things I keep coming back to</h2>
-      <p>Not values. Rules I have actually applied, each one with a decision behind it.</p>
+      <h2>How I make product decisions</h2>
     </div>
     <div class="prins">
-      <div class="prin rv">
+      <div class="prin">
         <div class="num">01</div>
-        <h4>Count the steps before arguing the design</h4>
-        <p>"This flow feels wrong" loses the argument. "This costs six steps and one context switch, the
-          alternative costs four and none" wins it. Numbers turn a taste debate into a decision.</p>
+        <h3>Compare the workflow</h3>
+        <p>For Knowledge Management, mapping both routes exposed where the caseworker had to leave the task. That gave me a concrete reason to propose search in context.</p>
       </div>
-      <div class="prin rv">
+      <div class="prin">
         <div class="num">02</div>
-        <h4>Build the thing before asking anyone to fund it</h4>
-        <p>A working demo settles in five minutes what a specification argues about for two weeks. If I can
-          build a rough version myself, that is usually cheaper than the meeting.</p>
+        <h3>Prototype the riskiest part</h3>
+        <p>For Jointly Code, the demo tested whether two editors could stay in sync inside one network. The team could see what the requirement felt like in use.</p>
       </div>
-      <div class="prin rv">
+      <div class="prin">
         <div class="num">03</div>
-        <h4>Decide where the product should refuse to be confident</h4>
-        <p>Every system has cases where the honest answer is uncertainty. Designing that in, rather than
-          hiding it, is what separates a tool people trust from one they route around.</p>
+        <h3>Make uncertainty visible</h3>
+        <p>For NexSetu, I kept evidence linked to a source separate from information a contractor still needed to check.</p>
       </div>
-      <div class="prin rv">
+      <div class="prin">
         <div class="num">04</div>
-        <h4>Fix the process, not just the output</h4>
-        <p>When my partner targeting was wrong, correcting the list would have taken an afternoon. Working out
-          why the list was wrong took longer and stopped it recurring.</p>
-      </div>
-      <div class="prin rv">
-        <div class="num">05</div>
-        <h4>Go and ask before you build</h4>
-        <p>Fifteen interviews reversed my own thesis three times and cost me nothing but time. The same
-          corrections arriving after launch would have cost a year. Being wrong early is the cheapest thing
-          available to a product manager.</p>
-      </div>
-      <div class="prin rv">
-        <div class="num">06</div>
-        <h4>Decide what never enters the backlog</h4>
-        <p>Prioritising inside a backlog is the easy half. I have killed four product directions on legal and
-          ethical grounds before a line of code was written, and that has saved more than any ordering
-          decision I have made.</p>
+        <h3>Fix what produced the bad result</h3>
+        <p>When Sales flagged my prospect list, I changed the qualification criteria so I could apply the same check to every subsequent batch.</p>
       </div>
     </div>
   </div>
@@ -1050,31 +983,25 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 <!-- ================= ENGINEERING ================= -->
 <section id="engineering">
   <div class="wrap">
-    <div class="shead rv">
+    <div class="shead">
       <div class="tag">Engineering background</div>
-      <h2>Two years shipping production systems</h2>
-      <p>The foundation underneath the product work. At Bunderbrains, building misrut, a chat based commerce
-        platform helping local businesses compete with quick commerce incumbents. <b>It is live on the App Store
-        and Play Store.</b> Everything below ran in front of real customers, not in a prototype.</p>
+      <h2>Production engineering and systems work</h2>
+      <p>At Bunderbrains, I shipped features for misrut and misrut Partner, both available on the App Store and Google Play in India only. At UF, I tested distributed systems under simulated load.</p>
     </div>
-    <div class="eng rv">
+    <div class="eng">
       <div class="engrow">
         <div class="w"><div class="t">Payments</div><div class="s">Bunderbrains</div></div>
-        <div class="d">Integrated the PhonePe gateway over REST APIs, scaling transaction volume 40% at a
-          99.8% success rate. A payment webview cut two seconds out of checkout, which on a chat based
-          commerce flow is the difference between a customer finishing and abandoning.</div>
+        <div class="d">Integrated PhonePe via REST APIs. Transactions maintained a 99.8% success rate, and a payment webview cut checkout time by two seconds.</div>
       </div>
       <div class="engrow">
         <div class="w"><div class="t">Backend performance</div><div class="s">Bunderbrains</div></div>
-        <div class="d">Optimised microservices architecture in Python, FastAPI and MySQL, reducing P95 API
+        <div class="d">Optimized microservices in Python, FastAPI and MySQL, reducing P95 API
           latency by 40% through query tuning and service decomposition. The slowest requests were the ones
           merchants hit while a customer was waiting on them, so the tail was the part that mattered.</div>
       </div>
       <div class="engrow">
         <div class="w"><div class="t">Growth and experimentation</div><div class="s">Bunderbrains</div></div>
-        <div class="d">Ran A/B tests and instrumented analytics in Redash, improving 30 day retention by 15%
-          across 5,000 customers. Led cross functional merchant growth work with marketing and operations,
-          scaling active merchants 30%.</div>
+        <div class="d">Ran A/B tests and analyzed product data in Redash, contributing to a 15% lift in 30-day retention across 5,000+ customers. Worked with marketing and operations on an initiative that contributed to a 30% increase in active merchants.</div>
       </div>
       <div class="engrow">
         <div class="w"><div class="t">Real time delivery</div><div class="s">Bunderbrains</div></div>
@@ -1084,7 +1011,7 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
       <div class="engrow">
         <div class="w"><div class="t">Distributed systems</div><div class="s">University of Florida</div></div>
         <div class="d">Reddit style platform in Gleam OTP using actor based concurrency, sustaining 100,000
-          simulated users at 5,000 requests per second under 200ms. Parallelised breadth first search achieving
+          simulated users at 5,000 requests per second under 200ms. Parallelized breadth-first search achieving
           4.2x speedup on graphs of 100,000 plus nodes.</div>
       </div>
     </div>
@@ -1094,10 +1021,9 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="contact rv">
-      <h2>Currently looking for summer 2027</h2>
-      <p>Product management and technical product roles, particularly in developer tools, infrastructure,
-        security and B2B software sold to technical buyers.</p>
+    <div class="contact">
+      <h2>Open to full-time roles after May 2027</h2>
+      <p>I’m looking for early-career product management and product engineering roles, especially in B2B software and developer tools.</p>
       <div class="ctas">
         <a class="btn pri" href="mailto:s.balachendil@ufl.edu">Email me</a>
         <a class="btn sec" href="https://linkedin.com/in/saaketh-bala" target="_blank" rel="noopener">LinkedIn</a>
@@ -1107,43 +1033,30 @@ p,li,h1,h2,h3,h4,.art,figcaption{overflow-wrap:anywhere;}   /* long URLs cannot 
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">Saaketh Balachendil · Gainesville, Florida · MS Computer Science candidate, University of Florida</div>
 </footer>
 
 <script>
-/* reveal on scroll, disabled automatically when reduced motion is preferred */
 (function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.rv');
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function(el){ el.classList.add('in'); });
-    return;
+  function openLinkedCase() {
+    var target = document.getElementById(location.hash.slice(1));
+    if (!target || !target.classList.contains('case')) return;
+    var details = target.querySelector('.case-details');
+    if (details) details.open = true;
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  document.querySelectorAll('.work-index a').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = document.getElementById(link.hash.slice(1));
+      var details = target && target.querySelector('.case-details');
+      if (details) details.open = true;
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-  items.forEach(function(el){ io.observe(el); });
-})();
-
-/* start the editor animation only once it is on screen, so it is not
-   looping unseen and burning battery further down the page */
-(function(){
-  var figs = document.querySelectorAll('.wf.anim');
-  if (!figs.length) return;
-  if (!('IntersectionObserver' in window)) {
-    figs.forEach(function(el){ el.classList.add('play'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      e.target.classList.toggle('play', e.isIntersecting);
-    });
-  }, { threshold: 0.25 });
-  figs.forEach(function(el){ io.observe(el); });
+  });
+  window.addEventListener('hashchange', openLinkedCase);
+  openLinkedCase();
 })();
 </script>
 </body>
